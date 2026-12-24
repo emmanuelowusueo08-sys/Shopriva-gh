@@ -5,39 +5,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShopRiva.GH | Online Shopping Ghana</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#111;color:white;padding:20px;text-align:center}
-header h1{color:#f5b400;font-size:30px}
-header p{margin-top:6px;font-size:14px}
-nav{background:#222;padding:13px;text-align:center}
+header{background:#111;color:white;padding:22px;text-align:center}
+header h1{color:#f5b400;font-size:32px}
+header p{margin-top:8px;font-size:14px}
+nav{background:#222;padding:14px;text-align:center}
 nav a{color:white;text-decoration:none;margin:0 12px;font-size:14px}
-.hero{background:linear-gradient(120deg,#171717,#454545);color:white;text-align:center;padding:55px 15px}
+.hero{background:linear-gradient(120deg,#171717,#454545);color:white;text-align:center;padding:60px 15px}
 .hero h2{font-size:30px;margin-bottom:12px}
-.hero p{margin-bottom:20px}
-.btn{background:#f5b400;color:#111;border:0;padding:12px 20px;border-radius:5px;font-weight:bold;cursor:pointer}
-.search{padding:20px;text-align:center}
-.search input{width:90%;max-width:450px;padding:13px;border:1px solid #ccc;border-radius:6px}
-h2.section{text-align:center;margin:15px 0 25px}
+.hero p{margin-bottom:22px}
+.btn{background:#f5b400;color:#111;border:0;padding:13px 22px;border-radius:5px;font-weight:bold;cursor:pointer}
+.search{padding:22px;text-align:center}
+.search input{width:90%;max-width:450px;padding:14px;border:1px solid #ccc;border-radius:6px}
+h2.section{text-align:center;margin:20px 0}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;padding:15px;max-width:1100px;margin:auto}
-.product{background:white;border-radius:9px;padding:13px;text-align:center;box-shadow:0 2px 8px #ddd}
-.product .photo{height:125px;background:#eee;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:65px;margin-bottom:12px}
+.product{background:white;border-radius:9px;padding:15px;text-align:center;box-shadow:0 2px 8px #ddd}
+.photo{height:125px;background:#eee;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:65px;margin-bottom:12px}
 .product h3{font-size:16px;margin-bottom:8px}
 .price{font-weight:bold;color:#087c3d;margin-bottom:12px}
-.product button{width:100%;padding:10px;background:#111;color:white;border:0;border-radius:5px;cursor:pointer}
+.product button{width:100%;padding:11px;background:#111;color:white;border:0;border-radius:5px;cursor:pointer}
 .product button:hover{background:#f5b400;color:#111}
 .cart{background:white;margin:20px auto;padding:20px;max-width:700px;border-radius:8px}
 .cart h2{margin-bottom:15px}
 .cart-item{display:flex;justify-content:space-between;gap:10px;margin:12px 0;padding-bottom:10px;border-bottom:1px solid #ddd}
-.cart-item button{padding:3px 8px}
-.cart-total{font-weight:bold;margin:18px 0;font-size:19px}
-.cart input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:5px}
-.checkout{background:#087c3d;color:white;border:0;padding:13px;width:100%;border-radius:5px;font-weight:bold;cursor:pointer}
+.cart-item button{padding:5px 10px;cursor:pointer}
+.cart-total{font-weight:bold;margin:18px 0;font-size:20px}
+.cart input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:5px}
+.checkout{background:#087c3d;color:white;border:0;padding:14px;width:100%;border-radius:5px;font-weight:bold;cursor:pointer}
 footer{background:#111;color:white;text-align:center;padding:25px;margin-top:30px}
-footer p{margin:7px}
+footer p{margin:8px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -68,9 +70,11 @@ footer p{margin:7px}
 <h2>🛒 My Shopping Cart</h2>
 <div id="cart-items">Your cart is empty.</div>
 <div class="cart-total" id="total">Total: GH₵0.00</div>
+
 <input id="customer-name" placeholder="Your full name">
 <input id="customer-phone" type="tel" placeholder="Your phone number">
 <input id="customer-location" placeholder="Your delivery location">
+
 <button class="checkout" onclick="checkout()">Order on WhatsApp</button>
 </section>
 
@@ -78,11 +82,15 @@ footer p{margin:7px}
 <h2>ShopRiva.GH</h2>
 <p>Your trusted online shopping destination in Ghana.</p>
 <p>Quality products. Affordable prices.</p>
+<p>WhatsApp: +233599630758</p>
 <p>© 2026 ShopRiva.GH. All rights reserved.</p>
 </footer>
 
 <script>
-const products=[
+
+const WHATSAPP_NUMBER = "233599630758";
+
+const products = [
 {id:1,name:"Fashion Shirt",price:90,icon:"👕"},
 {id:2,name:"Fashion Jeans",price:150,icon:"👖"},
 {id:3,name:"Headphones",price:120,icon:"🎧"},
@@ -91,14 +99,16 @@ const products=[
 {id:6,name:"Wrist Watch",price:85,icon:"⌚"}
 ];
 
-let cart=[];
+let cart = [];
 
 function showProducts(){
-const search=document.getElementById("search").value.toLowerCase();
-const list=document.getElementById("product-list");
-list.innerHTML="";
-products.filter(p=>p.name.toLowerCase().includes(search)).forEach(p=>{
-list.innerHTML+=`
+const search = document.getElementById("search").value.toLowerCase();
+const list = document.getElementById("product-list");
+
+list.innerHTML = "";
+
+products.filter(p => p.name.toLowerCase().includes(search)).forEach(p => {
+list.innerHTML += `
 <div class="product">
 <div class="photo">${p.icon}</div>
 <h3>${p.name}</h3>
@@ -109,33 +119,47 @@ list.innerHTML+=`
 }
 
 function addToCart(id){
-const product=products.find(p=>p.id===id);
-const item=cart.find(p=>p.id===id);
-if(item){item.quantity++}
-else{cart.push({...product,quantity:1})}
+const product = products.find(p => p.id === id);
+const item = cart.find(p => p.id === id);
+
+if(item){
+item.quantity++;
+}else{
+cart.push({...product,quantity:1});
+}
+
 showCart();
 }
 
 function changeQuantity(id,amount){
-const item=cart.find(p=>p.id===id);
+const item = cart.find(p => p.id === id);
 if(!item)return;
-item.quantity+=amount;
-if(item.quantity<=0){
-cart=cart.filter(p=>p.id!==id);
+
+item.quantity += amount;
+
+if(item.quantity <= 0){
+cart = cart.filter(p => p.id !== id);
 }
+
 showCart();
 }
 
 function showCart(){
-const container=document.getElementById("cart-items");
-let total=0;
-if(cart.length===0){
-container.innerHTML="Your cart is empty.";
+const container = document.getElementById("cart-items");
+let total = 0;
+
+if(cart.length === 0){
+container.innerHTML = "Your cart is empty.";
 }else{
-container.innerHTML=cart.map(item=>{
-total+=item.price*item.quantity;
-return `<div class="cart-item">
-<span>${item.name}<br>GH₵${item.price} × ${item.quantity}</span>
+container.innerHTML = cart.map(item => {
+total += item.price * item.quantity;
+
+return `
+<div class="cart-item">
+<span>
+${item.name}<br>
+GH₵${item.price.toFixed(2)} × ${item.quantity}
+</span>
 <span>
 <button onclick="changeQuantity(${item.id},-1)">−</button>
 <button onclick="changeQuantity(${item.id},1)">+</button>
@@ -143,264 +167,59 @@ return `<div class="cart-item">
 </div>`;
 }).join("");
 }
-document.getElementById("total").innerText="Total: GH₵"+total.toFixed(2);
+
+document.getElementById("total").innerText =
+"Total: GH₵" + total.toFixed(2);
 }
 
 function checkout(){
-if(cart.length===0){
+
+if(cart.length === 0){
 alert("Please add products to your cart first.");
 return;
 }
-const name=document.getElementById("customer-name").value.trim();
-const phone=document.getElementById("customer-phone").value.trim();
-const location=document.getElementById("customer-location").value.trim();
 
-if(!name||!phone||!location){
+const name = document.getElementById("customer-name").value.trim();
+const phone = document.getElementById("customer-phone").value.trim();
+const location = document.getElementById("customer-location").value.trim();
+
+if(!name || !phone || !location){
 alert("Please enter your name, phone number and delivery location.");
 return;
 }
 
-let message="Hello ShopRiva.GH! I want to place an order.%0A";
-message+="Name: "+encodeURIComponent(name)+"%0A";
-message+="Phone: "+encodeURIComponent(phone)+"%0A";
-message+="Location: "+encodeURIComponent(location)+"%0A%0A";
-cart.forEach(item=>{
-message+=encodeURIComponent(item.name+" x "+item.quantity+" = GH₵"+(item.price*item.quantity).toFixed(2))+"%0A";
+let total = 0;
+
+let message = "Hello ShopRiva.GH! I want to place an order.\n\n";
+
+message += "Customer name: " + name + "\n";
+message += "Customer phone: " + phone + "\n";
+message += "Delivery location: " + location + "\n\n";
+
+message += "ORDER DETAILS:\n";
+
+cart.forEach(item => {
+const subtotal = item.price * item.quantity;
+total += subtotal;
+
+message += item.name + " x " + item.quantity +
+" = GH₵" + subtotal.toFixed(2) + "\n";
 });
-let total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-message+="Total: GH₵"+total.toFixed(2);
-alert("Your order message is ready. WhatsApp will open after you set the shop number.");
-window.open("https://wa.me/?text="+message,"_blank");
+
+message += "\nTOTAL: GH₵" + total.toFixed(2);
+
+const whatsappURL =
+"https://wa.me/" + WHATSAPP_NUMBER +
+"?text=" + encodeURIComponent(message);
+
+window.open(whatsappURL,"_blank");
+
 }
 
 showProducts();
+showCart();
+
 </script>
+
 </body>
 </html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopRiva.GH | Online Shopping Ghana</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#111;color:white;padding:20px;text-align:center}
-header h1{color:#f5b400;font-size:30px}
-header p{margin-top:6px;font-size:14px}
-nav{background:#222;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 12px;font-size:14px}
-.hero{background:linear-gradient(120deg,#171717,#454545);color:white;text-align:center;padding:55px 15px}
-.hero h2{font-size:30px;margin-bottom:12px}
-.hero p{margin-bottom:20px}
-.btn{background:#f5b400;color:#111;border:0;padding:12px 20px;border-radius:5px;font-weight:bold;cursor:pointer}
-.search{padding:20px;text-align:center}
-.search input{width:90%;max-width:450px;padding:13px;border:1px solid #ccc;border-radius:6px}
-h2.section{text-align:center;margin:15px 0 25px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;padding:15px;max-width:1100px;margin:auto}
-.product{background:white;border-radius:9px;padding:13px;text-align:center;box-shadow:0 2px 8px #ddd}
-.product .photo{height:125px;background:#eee;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:65px;margin-bottom:12px}
-.product h3{font-size:16px;margin-bottom:8px}
-.price{font-weight:bold;color:#087c3d;margin-bottom:12px}
-.product button{width:100%;padding:10px;background:#111;color:white;border:0;border-radius:5px;cursor:pointer}
-.product button:hover{background:#f5b400;color:#111}
-.cart{background:white;margin:20px auto;padding:20px;max-width:700px;border-radius:8px}
-.cart h2{margin-bottom:15px}
-.cart-item{display:flex;justify-content:space-between;gap:10px;margin:12px 0;padding-bottom:10px;border-bottom:1px solid #ddd}
-.cart-item button{padding:3px 8px}
-.cart-total{font-weight:bold;margin:18px 0;font-size:19px}
-.cart input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:5px}
-.checkout{background:#087c3d;color:white;border:0;padding:13px;width:100%;border-radius:5px;font-weight:bold;cursor:pointer}
-footer{background:#111;color:white;text-align:center;padding:25px;margin-top:30px}
-footer p{margin:7px}
-</style>
-</head>
-<body>
-
-<header>
-<h1>ShopRiva.GH</h1>
-<p>Your Trusted Online Shopping Destination in Ghana</p>
-</header>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#cart">My Cart 🛒</a>
-</nav>
-
-<section class="hero" id="home">
-<h2>Welcome to ShopRiva.GH!</h2>
-<p>Discover fashion, electronics and everyday essentials.</p>
-<a href="#products"><button class="btn">Shop Now</button></a>
-</section>
-
-<div class="search">
-<input type="search" id="search" placeholder="Search for products..." oninput="showProducts()">
-</div>
-
-<h2 class="section" id="products">Explore Our Products</h2>
-<div class="products" id="product-list"></div>
-
-<section class="cart" id="cart">
-<h2>🛒 My Shopping Cart</h2>
-<div id="cart-items">Your cart is empty.</div>
-<div class="cart-total" id="total">Total: GH₵0.00</div>
-<input id="customer-name" placeholder="Your full name">
-<input id="customer-phone" type="tel" placeholder="Your phone number">
-<input id="customer-location" placeholder="Your delivery location">
-<button class="checkout" onclick="checkout()">Order on WhatsApp</button>
-</section>
-
-<footer>
-<h2>ShopRiva.GH</h2>
-<p>Your trusted online shopping destination in Ghana.</p>
-<p>Quality products. Affordable prices.</p>
-<p>© 2026 ShopRiva.GH. All rights reserved.</p>
-</footer>
-
-<script>
-const products=[
-{id:1,name:"Fashion Shirt",price:90,icon:"👕"},
-{id:2,name:"Fashion Jeans",price:150,icon:"👖"},
-{id:3,name:"Headphones",price:120,icon:"🎧"},
-{id:4,name:"Ladies Handbag",price:100,icon:"👜"},
-{id:5,name:"Fashion Sneakers",price:180,icon:"👟"},
-{id:6,name:"Wrist Watch",price:85,icon:"⌚"}
-];
-
-let cart=[];
-
-function showProducts(){
-const search=document.getElementById("search").value.toLowerCase();
-const list=document.getElementById("product-list");
-list.innerHTML="";
-products.filter(p=>p.name.toLowerCase().includes(search)).forEach(p=>{
-list.innerHTML+=`
-<div class="product">
-<div class="photo">${p.icon}</div>
-<h3>${p.name}</h3>
-<div class="price">GH₵${p.price.toFixed(2)}</div>
-<button onclick="addToCart(${p.id})">Add to Cart</button>
-</div>`;
-});
-}
-
-function addToCart(id){
-const product=products.find(p=>p.id===id);
-const item=cart.find(p=>p.id===id);
-if(item){item.quantity++}
-else{cart.push({...product,quantity:1})}
-showCart();
-}
-
-function changeQuantity(id,amount){
-const item=cart.find(p=>p.id===id);
-if(!item)return;
-item.quantity+=amount;
-if(item.quantity<=0){
-cart=cart.filter(p=>p.id!==id);
-}
-showCart();
-}
-
-function showCart(){
-const container=document.getElementById("cart-items");
-let total=0;
-if(cart.length===0){
-container.innerHTML="Your cart is empty.";
-}else{
-container.innerHTML=cart.map(item=>{
-total+=item.price*item.quantity;
-return `<div class="cart-item">
-<span>${item.name}<br>GH₵${item.price} × ${item.quantity}</span>
-<span>
-<button onclick="changeQuantity(${item.id},-1)">−</button>
-<button onclick="changeQuantity(${item.id},1)">+</button>
-</span>
-</div>`;
-}).join("");
-}
-document.getElementById("total").innerText="Total: GH₵"+total.toFixed(2);
-}
-
-function checkout(){
-if(cart.length===0){
-alert("Please add products to your cart first.");
-return;
-}
-const name=document.getElementById("customer-name").value.trim();
-const phone=document.getElementById("customer-phone").value.trim();
-const location=document.getElementById("customer-location").value.trim();
-
-if(!name||!phone||!location){
-alert("Please enter your name, phone number and delivery location.");
-return;
-}
-
-let message="Hello ShopRiva.GH! I want to place an order.%0A";
-message+="Name: "+encodeURIComponent(name)+"%0A";
-message+="Phone: "+encodeURIComponent(phone)+"%0A";
-message+="Location: "+encodeURIComponent(location)+"%0A%0A";
-cart.forEach(item=>{
-message+=encodeURIComponent(item.name+" x "+item.quantity+" = GH₵"+(item.price*item.quantity).toFixed(2))+"%0A";
-});
-let total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-message+="Total: GH₵"+total.toFixed(2);
-alert("Your order message is ready. WhatsApp will open after you set the shop number.");
-window.open("https://wa.me/?text="+message,"_blank");
-}
-
-showProducts();
-</script>
-</body>
-</html>
-ShopRiva.GH
-Your Trusted Online Shopping Destination in Ghana
-
-Home Products My Cart 🛒
-Welcome to ShopRiva.GH!
-Discover fashion, electronics and everyday essentials.
-
-Shop Now
-Search for products...
-Explore Our Products
-👕
-Fashion Shirt
-GH₵90.00
-Add to Cart
-👖
-Fashion Jeans
-GH₵150.00
-Add to Cart
-🎧
-Headphones
-GH₵120.00
-Add to Cart
-👜
-Ladies Handbag
-GH₵100.00
-Add to Cart
-👟
-Fashion Sneakers
-GH₵180.00
-Add to Cart
-⌚
-Wrist Watch
-GH₵85.00
-Add to Cart
-🛒 My Shopping Cart
-Your cart is empty.
-Total: GH₵0.00
-Your full name
- 
-Your phone number
- 
-Your delivery location
- Order on WhatsApp
-ShopRiva.GH
-Your trusted online shopping destination in Ghana.
-
-Quality products. Affordable prices.
-
-© 2026 ShopRiva.GH. All rights reserved.
