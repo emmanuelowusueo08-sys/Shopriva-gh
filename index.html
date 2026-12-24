@@ -1,86 +1,1181 @@
-HTML
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopRiva.GH - Online Shopping</title>
+<title>ShopRiva.GH | Online Shopping</title>
+
 <style>
-body {font-family:Arial,sans-serif;margin:0;background:#f5f5f5;color:#222}
-header {background:#14213d;color:white;padding:22px;text-align:center}
-nav {background:#fca311;padding:15px;text-align:center}
-nav a {margin:10px;color:#14213d;text-decoration:none;font-weight:bold}
-.container {padding:20px;max-width:1000px;margin:auto}
-.products {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.product {background:white;padding:18px;border-radius:10px;text-align:center}
-button {background:#14213d;color:white;border:0;padding:12px;border-radius:5px;cursor:pointer}
-.cart {background:white;padding:20px;margin-top:25px;border-radius:10px}
-footer {background:#14213d;color:white;text-align:center;padding:20px;margin-top:30px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+header {
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+nav {
+  background: #fca311;
+  padding: 14px;
+  text-align: center;
+}
+
+nav a {
+  color: #14213d;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #14213d;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.product {
+  background: white;
+  padding: 18px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+.product .emoji {
+  font-size: 65px;
+  padding: 15px;
+}
+
+.product h3 {
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #e76f00;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+button {
+  background: #14213d;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #fca311;
+  color: #14213d;
+}
+
+.cart {
+  background: white;
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.remove {
+  background: #c62828;
+  padding: 7px 10px;
+}
+
+.order {
+  background: #168b45;
+  width: 100%;
+  font-size: 16px;
+}
+
+footer {
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>ShopRiva.GH</h1>
 <p>Your Trusted Online Shopping Destination in Ghana</p>
 </header>
+
 <nav>
 <a href="#home">Home</a>
 <a href="#products">Products</a>
 <a href="#cart">My Cart</a>
 </nav>
-<div class="container" id="home">
+
+<div class="container">
+
+<section class="hero" id="home">
 <h2>Welcome to ShopRiva.GH!</h2>
-<p>Discover fashion, electronics and everyday essentials.</p>
+<p>Discover fashion, electronics and everyday essentials at affordable prices.</p>
+</section>
+
 <h2 id="products">Explore Our Products</h2>
+
 <div class="products">
+
 <div class="product">
+<div class="emoji">👕</div>
 <h3>Fashion Shirt</h3>
-<p>GH₵90.00</p>
-<button onclick="add('Fashion Shirt',90)">Add to Cart</button>
+<p>Stylish and comfortable shirt.</p>
+<p class="price">GH₵90.00</p>
+<button onclick="addToCart('Fashion Shirt',90)">
+Add to Cart
+</button>
 </div>
+
 <div class="product">
+<div class="emoji">👖</div>
 <h3>Fashion Jeans</h3>
-<p>GH₵150.00</p>
-<button onclick="add('Fashion Jeans',150)">Add to Cart</button>
+<p>Trendy jeans for everyday wear.</p>
+<p class="price">GH₵150.00</p>
+<button onclick="addToCart('Fashion Jeans',150)">
+Add to Cart
+</button>
 </div>
+
 <div class="product">
+<div class="emoji">🎧</div>
 <h3>Wireless Headphones</h3>
-<p>GH₵120.00</p>
-<button onclick="add('Wireless Headphones',120)">Add to Cart</button>
+<p>Enjoy your favourite music.</p>
+<p class="price">GH₵120.00</p>
+<button onclick="addToCart('Wireless Headphones',120)">
+Add to Cart
+</button>
 </div>
+
 </div>
-<div class="cart" id="cart">
+
+<section class="cart" id="cart">
 <h2>🛒 My Shopping Cart</h2>
-<div id="items">Your cart is empty.</div>
+
+<div id="items">
+Your cart is empty.
+</div>
+
 <h3 id="total">Total: GH₵0.00</h3>
-<button onclick="order()">Order Through WhatsApp</button>
+
+<button class="order" onclick="order()">
+Order Through WhatsApp
+</button>
+</section>
+
 </div>
-</div>
+
 <footer>
 <h3>ShopRiva.GH</h3>
 <p>Your trusted online shopping destination in Ghana.</p>
 <p>© 2026 ShopRiva.GH. All rights reserved.</p>
 </footer>
+
 <script>
-let cart=[];
-function add(name,price){
-cart.push({name,price});
-show();
+
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({name: name, price: price});
+  showCart();
 }
-function show(){
-document.getElementById('items').innerHTML=cart.length?
-cart.map((p,i)=>`${p.name} - GH₵${p.price} <button onclick="removeItem(${i})">Remove</button>`).join('<br><br>'):
-'Your cart is empty.';
-let total=cart.reduce((s,p)=>s+p.price,0);
-document.getElementById('total').innerText='Total: GH₵'+total.toFixed(2);
+
+function showCart() {
+  let items = document.getElementById("items");
+  let total = 0;
+
+  if (cart.length === 0) {
+    items.innerHTML = "Your cart is empty.";
+  } else {
+    items.innerHTML = "";
+
+    cart.forEach(function(product, index) {
+      total += product.price;
+
+      let div = document.createElement("div");
+      div.className = "cart-item";
+
+      let name = document.createElement("span");
+      name.textContent = product.name + " - GH₵" +
+        product.price.toFixed(2);
+
+      let remove = document.createElement("button");
+      remove.className = "remove";
+      remove.textContent = "Remove";
+      remove.onclick = function() {
+        cart.splice(index, 1);
+        showCart();
+      };
+
+      div.appendChild(name);
+      div.appendChild(remove);
+      items.appendChild(div);
+    });
+  }
+
+  document.getElementById("total").textContent =
+    "Total: GH₵" + total.toFixed(2);
 }
-function removeItem(i){cart.splice(i,1);show();}
-function order(){
-if(!cart.length){alert('Your cart is empty');return;}
-let message='Hello ShopRiva.GH, I want to order:%0A'+cart.map(p=>p.name+' - GH₵'+p.price).join('%0A')+'%0ATotal: GH₵'+cart.reduce((s,p)=>s+p.price,0);
-window.open('https://wa.me/?text='+message,'_blank');
+
+function order() {
+  if (cart.length === 0) {
+    alert("Your shopping cart is empty!");
+    return;
+  }
+
+  let message = "Hello ShopRiva.GH! I want to order:\n\n";
+  let total = 0;
+
+  cart.forEach(function(product) {
+    message += product.name + " - GH₵" +
+      product.price.toFixed(2) + "\n";
+    total += product.price;
+  });
+
+  message += "\nTotal: GH₵" + total.toFixed(2);
+
+  let link = "https://wa.me/?text=" +
+    encodeURIComponent(message);
+
+  window.open(link, "_blank");
 }
+
 </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopRiva.GH | Online Shopping</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+header {
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+nav {
+  background: #fca311;
+  padding: 14px;
+  text-align: center;
+}
+
+nav a {
+  color: #14213d;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #14213d;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.product {
+  background: white;
+  padding: 18px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+.product .emoji {
+  font-size: 65px;
+  padding: 15px;
+}
+
+.product h3 {
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #e76f00;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+button {
+  background: #14213d;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #fca311;
+  color: #14213d;
+}
+
+.cart {
+  background: white;
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.remove {
+  background: #c62828;
+  padding: 7px 10px;
+}
+
+.order {
+  background: #168b45;
+  width: 100%;
+  font-size: 16px;
+}
+
+footer {
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ShopRiva.GH</h1>
+<p>Your Trusted Online Shopping Destination in Ghana</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">My Cart</a>
+</nav>
+
+<div class="container">
+
+<section class="hero" id="home">
+<h2>Welcome to ShopRiva.GH!</h2>
+<p>Discover fashion, electronics and everyday essentials at affordable prices.</p>
+</section>
+
+<h2 id="products">Explore Our Products</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="emoji">👕</div>
+<h3>Fashion Shirt</h3>
+<p>Stylish and comfortable shirt.</p>
+<p class="price">GH₵90.00</p>
+<button onclick="addToCart('Fashion Shirt',90)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="emoji">👖</div>
+<h3>Fashion Jeans</h3>
+<p>Trendy jeans for everyday wear.</p>
+<p class="price">GH₵150.00</p>
+<button onclick="addToCart('Fashion Jeans',150)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="emoji">🎧</div>
+<h3>Wireless Headphones</h3>
+<p>Enjoy your favourite music.</p>
+<p class="price">GH₵120.00</p>
+<button onclick="addToCart('Wireless Headphones',120)">
+Add to Cart
+</button>
+</div>
+
+</div>
+
+<section class="cart" id="cart">
+<h2>🛒 My Shopping Cart</h2>
+
+<div id="items">
+Your cart is empty.
+</div>
+
+<h3 id="total">Total: GH₵0.00</h3>
+
+<button class="order" onclick="order()">
+Order Through WhatsApp
+</button>
+</section>
+
+</div>
+
+<footer>
+<h3>ShopRiva.GH</h3>
+<p>Your trusted online shopping destination in Ghana.</p>
+<p>© 2026 ShopRiva.GH. All rights reserved.</p>
+</footer>
+
+<script>
+
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({name: name, price: price});
+  showCart();
+}
+
+function showCart() {
+  let items = document.getElementById("items");
+  let total = 0;
+
+  if (cart.length === 0) {
+    items.innerHTML = "Your cart is empty.";
+  } else {
+    items.innerHTML = "";
+
+    cart.forEach(function(product, index) {
+      total += product.price;
+
+      let div = document.createElement("div");
+      div.className = "cart-item";
+
+      let name = document.createElement("span");
+      name.textContent = product.name + " - GH₵" +
+        product.price.toFixed(2);
+
+      let remove = document.createElement("button");
+      remove.className = "remove";
+      remove.textContent = "Remove";
+      remove.onclick = function() {
+        cart.splice(index, 1);
+        showCart();
+      };
+
+      div.appendChild(name);
+      div.appendChild(remove);
+      items.appendChild(div);
+    });
+  }
+
+  document.getElementById("total").textContent =
+    "Total: GH₵" + total.toFixed(2);
+}
+
+function order() {
+  if (cart.length === 0) {
+    alert("Your shopping cart is empty!");
+    return;
+  }
+
+  let message = "Hello ShopRiva.GH! I want to order:\n\n";
+  let total = 0;
+
+  cart.forEach(function(product) {
+    message += product.name + " - GH₵" +
+      product.price.toFixed(2) + "\n";
+    total += product.price;
+  });
+
+  message += "\nTotal: GH₵" + total.toFixed(2);
+
+  let link = "https://wa.me/?text=" +
+    encodeURIComponent(message);
+
+  window.open(link, "_blank");
+}
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopRiva.GH | Online Shopping</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+header {
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+nav {
+  background: #fca311;
+  padding: 14px;
+  text-align: center;
+}
+
+nav a {
+  color: #14213d;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #14213d;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.product {
+  background: white;
+  padding: 18px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+.product .emoji {
+  font-size: 65px;
+  padding: 15px;
+}
+
+.product h3 {
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #e76f00;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+button {
+  background: #14213d;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #fca311;
+  color: #14213d;
+}
+
+.cart {
+  background: white;
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.remove {
+  background: #c62828;
+  padding: 7px 10px;
+}
+
+.order {
+  background: #168b45;
+  width: 100%;
+  font-size: 16px;
+}
+
+footer {
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ShopRiva.GH</h1>
+<p>Your Trusted Online Shopping Destination in Ghana</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">My Cart</a>
+</nav>
+
+<div class="container">
+
+<section class="hero" id="home">
+<h2>Welcome to ShopRiva.GH!</h2>
+<p>Discover fashion, electronics and everyday essentials at affordable prices.</p>
+</section>
+
+<h2 id="products">Explore Our Products</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="emoji">👕</div>
+<h3>Fashion Shirt</h3>
+<p>Stylish and comfortable shirt.</p>
+<p class="price">GH₵90.00</p>
+<button onclick="addToCart('Fashion Shirt',90)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="emoji">👖</div>
+<h3>Fashion Jeans</h3>
+<p>Trendy jeans for everyday wear.</p>
+<p class="price">GH₵150.00</p>
+<button onclick="addToCart('Fashion Jeans',150)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="emoji">🎧</div>
+<h3>Wireless Headphones</h3>
+<p>Enjoy your favourite music.</p>
+<p class="price">GH₵120.00</p>
+<button onclick="addToCart('Wireless Headphones',120)">
+Add to Cart
+</button>
+</div>
+
+</div>
+
+<section class="cart" id="cart">
+<h2>🛒 My Shopping Cart</h2>
+
+<div id="items">
+Your cart is empty.
+</div>
+
+<h3 id="total">Total: GH₵0.00</h3>
+
+<button class="order" onclick="order()">
+Order Through WhatsApp
+</button>
+</section>
+
+</div>
+
+<footer>
+<h3>ShopRiva.GH</h3>
+<p>Your trusted online shopping destination in Ghana.</p>
+<p>© 2026 ShopRiva.GH. All rights reserved.</p>
+</footer>
+
+<script>
+
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({name: name, price: price});
+  showCart();
+}
+
+function showCart() {
+  let items = document.getElementById("items");
+  let total = 0;
+
+  if (cart.length === 0) {
+    items.innerHTML = "Your cart is empty.";
+  } else {
+    items.innerHTML = "";
+
+    cart.forEach(function(product, index) {
+      total += product.price;
+
+      let div = document.createElement("div");
+      div.className = "cart-item";
+
+      let name = document.createElement("span");
+      name.textContent = product.name + " - GH₵" +
+        product.price.toFixed(2);
+
+      let remove = document.createElement("button");
+      remove.className = "remove";
+      remove.textContent = "Remove";
+      remove.onclick = function() {
+        cart.splice(index, 1);
+        showCart();
+      };
+
+      div.appendChild(name);
+      div.appendChild(remove);
+      items.appendChild(div);
+    });
+  }
+
+  document.getElementById("total").textContent =
+    "Total: GH₵" + total.toFixed(2);
+}
+
+function order() {
+  if (cart.length === 0) {
+    alert("Your shopping cart is empty!");
+    return;
+  }
+
+  let message = "Hello ShopRiva.GH! I want to order:\n\n";
+  let total = 0;
+
+  cart.forEach(function(product) {
+    message += product.name + " - GH₵" +
+      product.price.toFixed(2) + "\n";
+    total += product.price;
+  });
+
+  message += "\nTotal: GH₵" + total.toFixed(2);
+
+  let link = "https://wa.me/?text=" +
+    encodeURIComponent(message);
+
+  window.open(link, "_blank");
+}
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopRiva.GH | Online Shopping</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+header {
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+nav {
+  background: #fca311;
+  padding: 14px;
+  text-align: center;
+}
+
+nav a {
+  color: #14213d;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #14213d;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.product {
+  background: white;
+  padding: 18px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+.product .emoji {
+  font-size: 65px;
+  padding: 15px;
+}
+
+.product h3 {
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #e76f00;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+button {
+  background: #14213d;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #fca311;
+  color: #14213d;
+}
+
+.cart {
+  background: white;
+  padding: 20px;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.remove {
+  background: #c62828;
+  padding: 7px 10px;
+}
+
+.order {
+  background: #168b45;
+  width: 100%;
+  font-size: 16px;
+}
+
+footer {
+  background: #14213d;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ShopRiva.GH</h1>
+<p>Your Trusted Online Shopping Destination in Ghana</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">My Cart</a>
+</nav>
+
+<div class="container">
+
+<section class="hero" id="home">
+<h2>Welcome to ShopRiva.GH!</h2>
+<p>Discover fashion, electronics and everyday essentials at affordable prices.</p>
+</section>
+
+<h2 id="products">Explore Our Products</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="emoji">👕</div>
+<h3>Fashion Shirt</h3>
+<p>Stylish and comfortable shirt.</p>
+<p class="price">GH₵90.00</p>
+<button onclick="addToCart('Fashion Shirt',90)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="emoji">👖</div>
+<h3>Fashion Jeans</h3>
+<p>Trendy jeans for everyday wear.</p>
+<p class="price">GH₵150.00</p>
+<button onclick="addToCart('Fashion Jeans',150)">
+Add to Cart
+</button>
+</div>
+
+<div class="product">
+<div class="emoji">🎧</div>
+<h3>Wireless Headphones</h3>
+<p>Enjoy your favourite music.</p>
+<p class="price">GH₵120.00</p>
+<button onclick="addToCart('Wireless Headphones',120)">
+Add to Cart
+</button>
+</div>
+
+</div>
+
+<section class="cart" id="cart">
+<h2>🛒 My Shopping Cart</h2>
+
+<div id="items">
+Your cart is empty.
+</div>
+
+<h3 id="total">Total: GH₵0.00</h3>
+
+<button class="order" onclick="order()">
+Order Through WhatsApp
+</button>
+</section>
+
+</div>
+
+<footer>
+<h3>ShopRiva.GH</h3>
+<p>Your trusted online shopping destination in Ghana.</p>
+<p>© 2026 ShopRiva.GH. All rights reserved.</p>
+</footer>
+
+<script>
+
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({name: name, price: price});
+  showCart();
+}
+
+function showCart() {
+  let items = document.getElementById("items");
+  let total = 0;
+
+  if (cart.length === 0) {
+    items.innerHTML = "Your cart is empty.";
+  } else {
+    items.innerHTML = "";
+
+    cart.forEach(function(product, index) {
+      total += product.price;
+
+      let div = document.createElement("div");
+      div.className = "cart-item";
+
+      let name = document.createElement("span");
+      name.textContent = product.name + " - GH₵" +
+        product.price.toFixed(2);
+
+      let remove = document.createElement("button");
+      remove.className = "remove";
+      remove.textContent = "Remove";
+      remove.onclick = function() {
+        cart.splice(index, 1);
+        showCart();
+      };
+
+      div.appendChild(name);
+      div.appendChild(remove);
+      items.appendChild(div);
+    });
+  }
+
+  document.getElementById("total").textContent =
+    "Total: GH₵" + total.toFixed(2);
+}
+
+function order() {
+  if (cart.length === 0) {
+    alert("Your shopping cart is empty!");
+    return;
+  }
+
+  let message = "Hello ShopRiva.GH! I want to order:\n\n";
+  let total = 0;
+
+  cart.forEach(function(product) {
+    message += product.name + " - GH₵" +
+      product.price.toFixed(2) + "\n";
+    total += product.price;
+  });
+
+  message += "\nTotal: GH₵" + total.toFixed(2);
+
+  let link = "https://wa.me/?text=" +
+    encodeURIComponent(message);
+
+  window.open(link, "_blank");
+}
+
+</script>
+
 </body>
 </html>
